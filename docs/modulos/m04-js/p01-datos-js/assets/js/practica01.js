@@ -70,5 +70,67 @@ ${formatearPrecio(servicio.precioPerro)}`),
  `Total del plan: ${formatearPrecio(totalPlan)}`,
 ]);
 
+// =====================================================================
+// PASO 5 · Clase Cita con estado privado y validación
+// =====================================================================
+class Cita {
+  // TODO 5.1 Campo privado #estado, que empieza en "pendiente".
+  #estado = "pendiente";
 
+  constructor(mascota, codigoServicio, fecha) {
+    // TODO 5.2 Validar los tres datos con throw y guardarlos.
+    if (!mascota?.trim()) {
+      throw new Error ("Falta el nombre de la mascota."); 
+    }
+    const servicio = SERVICIOS.find((s) => s.codigo === codigoServicio);
+    if (!servicio) {
+      throw new Error(`El servicio ${codigoServicio} no existe.`);
+    }
+    if (!fecha) {
+      throw new RangeError("La cita necesita una fecha.");
+    }
+    this.mascota = mascota.trim();
+    this.servicio = servicio;
+    this.fecha = fecha;
+  }
+
+  // TODO 5.3 getter estado, método confirmar() y método resumen().
+  get estado() {
+    return this.#estado;
+  }
+
+  confirmar() {
+    this.#estado = "confirmada";
+  }
+
+  resumen() {
+    return `${this.mascota} · ${this.servicio.nombre} · ${this.fecha} · ${this.#estado}`;
+  }
+
+}
+
+
+// =====================================================================
+// PASO 6 · try...catch: una cita válida y dos inválidas
+// =====================================================================
+// TODO 6.1 Las tres solicitudes de prueba.
+const solicitudes = [
+ ["Luna", "CON-01", "2026-12-10"], // válida
+ ["Rocky", "PEL-99", "2026-12-11"], // servicio inexistente
+ ["Kira", "VAC-03", ""], // sin fecha
+];
+
+// TODO 6.2 Recorrerlas con for...of y try...catch.
+for (const [mascota, codigo, fecha] of solicitudes) {
+ try {
+ const cita = new Cita(mascota, codigo, fecha);
+ cita.confirmar();
+ mostrar("Cita registrada", cita.resumen());
+ } catch (error) {
+ console.error(`${error.name}: ${error.message}`);
+ mostrar("No se pudo registrar la cita", `${mascota}: ${error.message}`, "error");
+ }
+}
+
+// Mensaje provisional: bórralo cuando completes el paso 1.
 
