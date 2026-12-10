@@ -204,3 +204,88 @@ listaPlan.addEventListener("click", (event) => {
   pintarPlan();
   pintarTabla();
 });
+
+// =====================================================================
+// PASO 4 · Solicitud con validación
+// =====================================================================
+
+// TODO 4.1 Referencias a los cuatro campos y arreglo campos (ver la guía).
+const { dueno, correo, mascota, fecha} = formSolicitud.elements;
+const campos = [dueno, correo, mascota, fecha];
+
+// TODO 4.2 mensajePara(campo): devuelve el texto del error según campo.validity,
+//   o "" si el campo es válido.
+function mensajePara(campo) {
+  const v = campo.validity;
+  if (v.valueMissing) return "Este campo es obligatorio.";
+  if (v.typeMismatch) return "El correo no tiene un formato válido.";
+  if (v.tooShort) return `Debe tener al menos ${campo.minLength} caracteres.`;
+  if (v.customError) return campo.validationMessage;
+  return "";
+}
+
+// TODO 4.3 mostrarError(campo): escribe el mensaje en el <span id="error-..."> del campo
+//   y pone o quita la clase "invalido".
+function mostrarError(campo) {
+  document.querySelector(`#error-${campo.id}`).textContent = mensajePara(campo);
+  campo.classList.toggle("invalido", !campo.validity.valid);
+}
+
+// TODO 4.4 revisarFecha(): la clínica no atiende los domingos (setCustomValidity).
+function revisarFecha() {
+  fecha.setCustomValidity("");
+  if (fecha.value) {
+    const dia = new Date(`${fecha.value}T12:00`).getDay();
+    if (dia === 0) {
+      fecha.setCustomValidity("La clínica no atiende los domingos. Elige otro día.");
+    }
+  }
+}
+
+// TODO 4.5 Manejador "input" en formSolicitud: revisa el campo que cambió.
+formSolicitud.addEventListener("input", (event) => {
+  if (event.target === fecha)  revisarFecha();       // La fecha tiene su regla propia
+  mostrarError(event.target);
+});
+
+// TODO 4.6 Manejador "submit" en formSolicitud: valida, arma la solicitud y muestra el resumen.
+formSolicitud.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  // 1. Validar campos
+  revisarFecha();
+  campos.forEach(mostrarError);
+  if (!formSolicitud.checkValidity()) {
+    campos.find((c) => !c.validity.valid).focus();
+    resumen.textContent = "Revisa los datos marcados.";
+    return;
+  }
+
+  // 2. El plan no puede estar vacio
+  if (plan.length === 0) {
+    resumen.textContent = "Agrega al menos un servicio a tu plan antes de enviar la solicitud.";
+    return;
+  }
+
+  // 3. Armar solicitud
+  const datos = Object.fromEntries(new FormData(formSolicitud));
+  const solicitud = {...datos, 
+    especie: filtroEspecie.value,
+    servicios: [...plan],
+    total: totalPlan.textContent,
+  };
+  console.log("Solicitud enviada:", solicitud);
+
+  resumen.textContent = 
+    `Gracias, ${solicitud.dueno}. Recibimos la solicitud para ${solicitud.mascota}` + 
+    `(${plan.length} servicio(s), ${solicitud.total}) para el ${solicitud.especie}.` + 
+    `Te escribiremosal correo ${solicitud.correo}.`;
+});
+// =====================================================================
+// INICIO
+// =====================================================================
+// TODO Llama aquí, en este orden, a llenarCategorias(), pintarTabla() y pintarPlan().
+//   (Ve descomentando cada línea cuando hayas escrito su función.)
+llenarCategorias();
+pintarTabla();
+pintarPlan();
