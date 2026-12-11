@@ -279,7 +279,7 @@ formSolicitud.addEventListener("submit", (event) => {
   resumen.textContent = 
     `Gracias, ${solicitud.dueno}. Recibimos la solicitud para ${solicitud.mascota}` + 
     `(${plan.length} servicio(s), ${solicitud.total}) para el ${solicitud.especie}.` + 
-    `Te escribiremosal correo ${solicitud.correo}.`;
+    `Te escribiremos al correo ${solicitud.correo}.`;
 });
 // =====================================================================
 // INICIO
