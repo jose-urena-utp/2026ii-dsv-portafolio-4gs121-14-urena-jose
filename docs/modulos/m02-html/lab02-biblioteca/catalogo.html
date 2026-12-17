@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+        img-src 'self';
+        style-src 'self';
+        base-uri 'self';
+        form-action 'self'">
+
+    <meta name="description"
+        content="Catálogo de la Colección General y préstamos activos de la cuenta en 
+        la Biblioteca Universitaria.">
+    <meta name="author" content="Equipo 01 — 4GS121 (Abdel Ramos, Carlos Reina, José Ureña)">
+
+    <title>Catálogo y préstamos | Biblioteca Universitaria</title>
+
+    <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/biblioteca-base.css">
+</head>
+
+<body>
+    <a href="#contenido">Saltar al contenido</a>
+
+    <header id="inicio">
+        <img src="assets/img/logo-biblioteca.svg" alt="" width="64" height="64">
+
+        <hgroup>
+            <h1>Biblioteca Universitaria</h1>
+            <p>Préstamos a domicilio</p>
+        </hgroup>
+
+        <!-- Mis datos: siempre arriba, nunca en el pie-->
+        <p>
+            Equipo 01 - Grupo 4GS121 <br>
+            Abdel Ramos · 4GS121-09<br>
+            Carlos Reina · 4GS121-10<br>
+            José Ureña · 4GS121-14   
+        </p>
+    </header>
+
+    <nav aria-label="Secciones de esta página">
+        <h2>La biblioteca</h2>
+        <ul>
+            <li><a href="./index.html">Préstamo a domicilio</a></li>
+            <li><a href="./catalogo.html" aria-current="page">Catálogo y préstamos</a></li>
+            <li><a href="./prestamo.html">Solicitar un préstamo</a></li>
+        </ul>
+    </nav>
+        
+    <main id="contenido">
+        <p id="nota-catalogo">
+            El ejemplar <abbr title="ejemplar">e.</abbr>1 de cada título se consulta en sala. Los demás se prestan a domicilio mientras estén disponibles.
+        </p>
+
+        <section id="catalogo">
+            <h2>Colección General</h2>
+
+            <div tabindex="0" role="region" aria-labelledby="cap-catalogo">
+                <table aria-describedby="nota-catalogo">
+                    <caption id="cap-catalogo">Títulos de la Colección General y sus ejemplares.</caption>
+
+                    <colgroup span="3"></colgroup> 
+                    <colgroup></colgroup>          
+                    <colgroup span="2"></colgroup>
+
+                    <thead>
+                        <tr>
+                            <th scope="col" rowspan="2">Título</th>
+                            <th scope="col" rowspan="2">Autor</th>
+                            <th scope="col" rowspan="2">Año</th>
+                            <th scope="col" rowspan="2" id="ej-sala">En sala (e.1)</th>
+                            <th scope="colgroup" colspan="2" id="ej-dom">A domicilio (e.2 en adelante)</th>
+                        </tr>
+
+                        <tr>
+                            <th scope="col" id="ej-dom-total">Ejemplares</th>
+                            <th scope="col" id="ej-dom-disp">Disponibles</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row" id="lib-clean-code"><cite>Clean Code</cite></th>
+                            <td>Robert C. Martin</td>
+                            <td>2008</td>
+                            <td headers="lib-clean-code ej-sala">1</td>
+                            <td headers="lib-clean-code ej-dom ej-dom-total">3</td>
+                            <td headers="lib-clean-code ej-dom ej-dom-disp">2</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" id="lib-eloquent-js"><cite>Eloquent JavaScript</cite></th>
+                            <td>Marijn Haverbeke</td>
+                            <td>2024</td>
+                            <td headers="lib-eloquent-js ej-sala">1</td>
+                            <td headers="lib-eloquent-js ej-dom ej-dom-total">2</td>
+                            <td headers="lib-eloquent-js ej-dom ej-dom-disp">0</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" id="lib-html-css"><cite>HTML and CSS: Design and Build Websites</cite></th>
+                            <td>Jon Duckett</td>
+                            <td>2011</td>
+                            <td headers="lib-html-css ej-sala">1</td>
+                            <td headers="lib-html-css ej-dom ej-dom-total">4</td>
+                            <td headers="lib-html-css ej-dom ej-dom-disp">3</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" id="lib-fundamentos-db"><cite>Fundamentos de bases de datos</cite></th>
+                            <td>Abraham Silberschatz</td>
+                            <td>2014</td>
+                            <td headers="lib-fundamentos-db ej-sala">1</td>
+                            <td headers="lib-fundamentos-db ej-dom ej-dom-total">2</td>
+                            <td headers="lib-fundamentos-db ej-dom ej-dom-disp">1</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" id="lib-ingenieria-software"><cite>Ingeniería de software</cite></th>
+                            <td>Ian Sommerville</td>
+                            <td>2011</td>
+                            <td headers="lib-ingenieria-software ej-sala">1</td>
+                            <td headers="lib-ingenieria-software ej-dom ej-dom-total">3</td>
+                            <td headers="lib-ingenieria-software ej-dom ej-dom-disp">1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="mis-prestamos">
+            <h2>Mis préstamos</h2>
+            
+            <div tabindex="0" role="region" aria-labelledby="cap-prestamos">
+                <table aria-describedby="nota-prestamos">
+                    <caption id="cap-prestamos">Préstamos activos de la cuenta.</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Título</th>
+                            <th scope="col">Ejemplar</th>
+                            <th scope="col">Prestado el</th>
+                            <th scope="col">Devolver el</th>
+                            <th scope="col">Renovaciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row"><cite>Clean Code</cite></th>
+                            <td>e.2</td>
+                            <td><time datetime="2026-11-03">3 nov. 2026</time></td>
+                            <td><time datetime="2026-11-24">24 nov. 2026</time></td>
+                            <td>1 de 3</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><cite>Fundamentos de bases de datos</cite></th>
+                            <td>e.3</td>
+                            <td><time datetime="2026-10-20">20 oct. 2026</time></td>
+                            <td><time datetime="2026-11-27">27 nov. 2026</time></td>
+                            <td>3 de 3</td>
+                        </tr>
+
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <th scope="row" colspan="4">Préstamos activos</th>
+                            <td>2</td>
+                        </tr>
+                    </tfoot>
+                    
+                </table>
+            </div>
+
+            <p id="nota-prestamos">
+                Cada préstamo se renueva hasta tres veces, siempre que la cuenta no 
+                tenga adeudos ni multas. El segundo préstamo ya no admite más renovaciones.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <address>
+            <strong>Biblioteca Universitaria</strong><br>
+            Avenida Central, Santiago de Veraguas, Panamá<br>
+            <a href="tel:+5079980000">+507 998-0000</a><br>
+            <a href="mailto:biblioteca@ejemplo.edu">biblioteca@ejemplo.edu</a>
+        </address>
+
+        <p>
+            Ultima actualización:
+            <time datetime="2026-11-21">21 de noviembre de 2026</time>.
+        </p>
+        
+        <p>
+            Los datos presentados en este sitio son ficticios con fines académicos.
+        </p>
+
+        <p><a href="#inicio">Volver arriba</a></p>
+
+    </footer>
+</body>
+
+</html> 
+
+
+
+
